@@ -1,0 +1,51 @@
+﻿<Window x:Class="WpfDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WpfDemo"
+        Title="Анкета" Height="450" Width="700">
+
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Форма -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Margin="0,0,20,0">
+                <TextBlock Text="Ім'я"/>
+                <TextBox Width="150"
+                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="Країна" Margin="0,10,0,0"/>
+                <ComboBox Width="150"
+                          ItemsSource="{Binding Countries}"
+                          SelectedItem="{Binding Country}"/>
+
+                <CheckBox Content="Згоден"
+                          Margin="0,10,0,0"
+                          IsChecked="{Binding IsAccepted}"/>
+
+                <Button Content="Додати"
+                        Margin="0,10,0,0"
+                        Command="{Binding AddCommand}"/>
+            </StackPanel>
+
+        
+            <DataGrid ItemsSource="{Binding Users}"
+                      SelectedItem="{Binding SelectedUser}"
+                      AutoGenerateColumns="False"
+                      Width="400">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ім'я" Binding="{Binding Name}"/>
+                    <DataGridTextColumn Header="Країна" Binding="{Binding Country}"/>
+                    <DataGridCheckBoxColumn Header="Згоден" Binding="{Binding IsAccepted}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
